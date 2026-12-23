@@ -16,6 +16,13 @@ def sync_invalid_tokens():
 
 	raven_settings = frappe.get_single("Raven Settings")
 
+	# "Raven" is the default service, so it is also set on sites without push notifications.
+	if (
+		raven_settings.push_notification_service != "Raven"
+		or not raven_settings.push_notification_server_url
+	):
+		return
+
 	url = f"{raven_settings.push_notification_server_url}/api/method/raven_cloud.api.notification.sync_invalid_tokens"
 
 	batch_size = 100
